@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1100" viewBox="0 0 1700 1100">
+  <defs>
+    <style>
+      .bg{fill:#0b0f14}
+      .title{fill:#f4f7fb;font:700 32px Arial, sans-serif}
+      .pkg{fill:#121822;stroke:#2a3345;stroke-width:2}
+      .pkg-name{fill:#1a2230;stroke:#2a3345;stroke-width:1}
+      .name{fill:#f4f7fb;font:700 16px Arial, sans-serif}
+      .body{fill:#d6deea;font:13px Arial, sans-serif}
+      .label{fill:#aab6c4;font:12px Arial, sans-serif}
+      .line{stroke:#8aa0ba;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      .color1{fill:#667eea}
+      .color2{fill:#764ba2}
+      .color3{fill:#f093fb}
+      .color4{fill:#4facfe}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#8aa0ba"/></marker>
+  </defs>
+  <rect class="bg" width="1700" height="1100"/>
+  <text class="title" x="850" y="50" text-anchor="middle">Package Diagram - Layered Architecture</text>
+
+  <!-- PRESENTATION LAYER -->
+  <g transform="translate(80,120)">
+    <rect class="pkg color1" width="420" height="280" rx="14"/>
+    <rect class="pkg-name" width="420" height="50" rx="14"/>
+    <text class="name" x="210" y="35" text-anchor="middle">Presentation Layer</text>
+    <line x1="0" y1="50" x2="420" y2="50" stroke="#667eea" stroke-width="1"/>
+    <text class="body" x="20" y="90">templates/index.html</text>
+    <text class="label" x="20" y="108">Frontend HTML + D3.js</text>
+    <text class="body" x="20" y="140">static/styles.css</text>
+    <text class="label" x="20" y="158">Dark forensic theme</text>
+    <text class="body" x="20" y="190">D3.js Visualization</text>
+    <text class="label" x="20" y="208">Force-directed graph</text>
+    <text class="body" x="20" y="240">Browser APIs</text>
+    <text class="label" x="20" y="258">REST API calls</text>
+  </g>
+
+  <!-- APPLICATION LAYER -->
+  <g transform="translate(630,120)">
+    <rect class="pkg color2" width="420" height="200" rx="14"/>
+    <rect class="pkg-name" width="420" height="50" rx="14"/>
+    <text class="name" x="210" y="35" text-anchor="middle">Application Layer</text>
+    <line x1="0" y1="50" x2="420" y2="50" stroke="#764ba2" stroke-width="1"/>
+    <text class="body" x="20" y="90">app.py (Flask)</text>
+    <text class="label" x="20" y="108">Web server & routing</text>
+    <text class="body" x="20" y="140">API endpoints</text>
+    <text class="label" x="20" y="158">JSON request/response</text>
+    <text class="body" x="20" y="190">Route coordination</text>
+  </g>
+
+  <!-- DOMAIN LAYER -->
+  <g transform="translate(1180,120)">
+    <rect class="pkg color3" width="420" height="280" rx="14"/>
+    <rect class="pkg-name" width="420" height="50" rx="14"/>
+    <text class="name" x="210" y="35" text-anchor="middle">Domain / Analysis Layer</text>
+    <line x1="0" y1="50" x2="420" y2="50" stroke="#f093fb" stroke-width="1"/>
+    <text class="body" x="20" y="90">tracer.py</text>
+    <text class="label" x="20" y="108">BitcoinTracer</text>
+    <text class="label" x="20" y="123">EthereumTracer</text>
+    <text class="body" x="20" y="155">graph_builder.py</text>
+    <text class="label" x="20" y="173">GraphBuilder class</text>
+    <text class="label" x="20" y="188">Graph analysis</text>
+    <text class="body" x="20" y="220">Core business logic</text>
+    <text class="label" x="20" y="238">Blockchain analysis</text>
+  </g>
+
+  <!-- EXTERNAL SYSTEMS LAYER -->
+  <g transform="translate(200,480)">
+    <rect class="pkg color4" width="1300" height="320" rx="14"/>
+    <rect class="pkg-name" width="1300" height="50" rx="14"/>
+    <text class="name" x="650" y="35" text-anchor="middle">External Systems & Dependencies</text>
+    <line x1="0" y1="50" x2="1300" y2="50" stroke="#4facfe" stroke-width="1"/>
+
+    <!-- Bitcoin APIs -->
+    <g transform="translate(20,80)">
+      <text class="body" x="0" y="20" fill="#fff">Bitcoin APIs</text>
+      <text class="label" x="0" y="40">Blockstream.info</text>
+      <text class="label" x="0" y="55">Mempool.space</text>
+      <text class="label" x="0" y="70">(Free public APIs)</text>
+      <text class="label" x="0" y="90">Transaction lookup</text>
+      <text class="label" x="0" y="105">Address history</text>
+    </g>
+
+    <!-- Ethereum APIs -->
+    <g transform="translate(320,80)">
+      <text class="body" x="0" y="20" fill="#fff">Ethereum APIs</text>
+      <text class="label" x="0" y="40">Ethplorer.io</text>
+      <text class="label" x="0" y="55">BlockCypher</text>
+      <text class="label" x="0" y="70">(Free tier)</text>
+      <text class="label" x="0" y="90">Transaction data</text>
+      <text class="label" x="0" y="105">Account info</text>
+    </g>
+
+    <!-- Libraries -->
+    <g transform="translate(620,80)">
+      <text class="body" x="0" y="20" fill="#fff">Python Libraries</text>
+      <text class="label" x="0" y="40">networkx</text>
+      <text class="label" x="0" y="55">Graph processing</text>
+      <text class="label" x="0" y="70">requests</text>
+      <text class="label" x="0" y="85">HTTP client</text>
+      <text class="label" x="0" y="105">Flask framework</text>
+    </g>
+
+    <!-- Client-side -->
+    <g transform="translate(920,80)">
+      <text class="body" x="0" y="20" fill="#fff">Client Resources</text>
+      <text class="label" x="0" y="40">D3.js (v6+)</text>
+      <text class="label" x="0" y="55">Graph visualization</text>
+      <text class="label" x="0" y="70">Browser APIs</text>
+      <text class="label" x="0" y="85">DOM manipulation</text>
+      <text class="label" x="0" y="105">Local storage</text>
+    </g>
+
+    <!-- Security & Utils -->
+    <g transform="translate(1180,80)">
+      <text class="body" x="0" y="20" fill="#fff">Utilities</text>
+      <text class="label" x="0" y="40">Error handling</text>
+      <text class="label" x="0" y="55">Rate limiting</text>
+      <text class="label" x="0" y="70">Caching layer</text>
+      <text class="label" x="0" y="85">Data validation</text>
+      <text class="label" x="0" y="105">Logging</text>
+    </g>
+  </g>
+
+  <!-- DEPENDENCIES FLOW -->
+  <!-- Presentation to Application -->
+  <path class="line" d="M500 260 L600 220"/>
+  <text class="label" x="530" y="245" fill="#8aa0ba">REST calls</text>
+
+  <!-- Application to Domain -->
+  <path class="line" d="M1050 220 L1150 220"/>
+  <text class="label" x="1080" y="210" fill="#8aa0ba">dispatches</text>
+
+  <!-- Presentation to External -->
+  <path class="line" d="M290 400 L500 480"/>
+  <text class="label" x="350" y="440" fill="#8aa0ba">D3.js CDN</text>
+
+  <!-- Application to External -->
+  <path class="line" d="M750 320 C750 390, 800 440, 800 480"/>
+  <text class="label" x="760" y="400" fill="#8aa0ba">HTTP requests</text>
+
+  <!-- Domain to External -->
+  <path class="line" d="M1390 400 L1200 480"/>
+  <text class="label" x="1280" y="440" fill="#8aa0ba">uses</text>
+
+  <!-- Cross-layer dependency note -->
+  <text class="label" x="80" y="860" fill="#aab6c4">Architectural Principles:</text>
+  <text class="label" x="80" y="880" fill="#aab6c4">1. Layered separation of concerns</text>
+  <text class="label" x="80" y="900" fill="#aab6c4">2. Dependency from top-down only</text>
+  <text class="label" x="80" y="920" fill="#aab6c4">3. External APIs isolated in dependencies layer</text>
+  <text class="label" x="80" y="940" fill="#aab6c4">4. Easy to mock/test each layer independently</text>
+  <text class="label" x="80" y="960" fill="#aab6c4">5. Scalable: can replace blockchain APIs without changing core logic</text>
+</svg>

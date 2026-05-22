@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1100" viewBox="0 0 1500 1100">
+  <defs>
+    <style>
+      .bg{fill:#0b0f14}
+      .title{fill:#f4f7fb;font:700 32px Arial, sans-serif}
+      .box{fill:#121822;stroke:#2a3345;stroke-width:2}
+      .hdr{fill:#1a2230;stroke:#2a3345;stroke-width:2}
+      .name{fill:#f4f7fb;font:700 18px Arial, sans-serif}
+      .body{fill:#d6deea;font:14px Arial, sans-serif}
+      .line{stroke:#8aa0ba;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#8aa0ba;stroke-width:2.5;fill:none;stroke-dasharray:6,4;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#8aa0ba"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1500" height="1100"/>
+  <text class="title" x="750" y="50" text-anchor="middle">Static Class Diagram</text>
+
+  <!-- FlaskApp -->
+  <g transform="translate(80,100)">
+    <rect class="box" width="300" height="280" rx="10"/>
+    <rect class="hdr" width="300" height="50" rx="10"/>
+    <text class="name" x="150" y="34" text-anchor="middle">FlaskApp</text>
+    <line x1="0" y1="50" x2="300" y2="50" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="20" y="85">+ index()</text>
+    <text class="body" x="20" y="115">+ analyze()</text>
+    <text class="body" x="20" y="145">+ tx_detail(txid)</text>
+    <line x1="0" y1="160" x2="300" y2="160" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="20" y="195">APIs for user queries</text>
+    <text class="body" x="20" y="220">Route management</text>
+    <text class="body" x="20" y="245">JSON responses</text>
+  </g>
+
+  <!-- BitcoinTracer -->
+  <g transform="translate(450,80)">
+    <rect class="box" width="360" height="360" rx="10"/>
+    <rect class="hdr" width="360" height="50" rx="10"/>
+    <text class="name" x="180" y="34" text-anchor="middle">BitcoinTracer</text>
+    <line x1="0" y1="50" x2="360" y2="50" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="85">- session</text>
+    <text class="body" x="18" y="110">- _tx_cache</text>
+    <text class="body" x="18" y="135">- _addr_cache</text>
+    <line x1="0" y1="150" x2="360" y2="150" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="180">+ detect_input_type()</text>
+    <text class="body" x="18" y="205">+ fetch_transaction()</text>
+    <text class="body" x="18" y="230">+ fetch_address_txs()</text>
+    <text class="body" x="18" y="255">+ parse_transaction()</text>
+    <text class="body" x="18" y="280">+ trace_from_address()</text>
+    <text class="body" x="18" y="305">+ trace_from_transaction()</text>
+  </g>
+
+  <!-- EthereumTracer -->
+  <g transform="translate(900,80)">
+    <rect class="box" width="360" height="360" rx="10"/>
+    <rect class="hdr" width="360" height="50" rx="10"/>
+    <text class="name" x="180" y="34" text-anchor="middle">EthereumTracer</text>
+    <line x1="0" y1="50" x2="360" y2="50" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="85">- session</text>
+    <text class="body" x="18" y="110">- _tx_cache</text>
+    <text class="body" x="18" y="135">- _addr_cache</text>
+    <line x1="0" y1="150" x2="360" y2="150" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="180">+ detect_input_type()</text>
+    <text class="body" x="18" y="205">+ fetch_transaction()</text>
+    <text class="body" x="18" y="230">+ fetch_address_txs()</text>
+    <text class="body" x="18" y="255">+ parse_transaction()</text>
+    <text class="body" x="18" y="280">+ trace_from_address()</text>
+    <text class="body" x="18" y="305">+ trace_from_transaction()</text>
+  </g>
+
+  <!-- GraphBuilder -->
+  <g transform="translate(350,520)">
+    <rect class="box" width="400" height="320" rx="10"/>
+    <rect class="hdr" width="400" height="50" rx="10"/>
+    <text class="name" x="200" y="34" text-anchor="middle">GraphBuilder</text>
+    <line x1="0" y1="50" x2="400" y2="50" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="85">Graph construction</text>
+    <text class="body" x="18" y="110">Pattern detection</text>
+    <line x1="0" y1="125" x2="400" y2="125" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="160">+ build_graph(trace_result)</text>
+    <text class="body" x="18" y="185">+ find_end_receivers()</text>
+    <text class="body" x="18" y="210">+ detect_suspicious_patterns()</text>
+    <line x1="0" y1="225" x2="400" y2="225" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="260">Uses networkx library</text>
+    <text class="body" x="18" y="285">Analyzes transaction flow</text>
+  </g>
+
+  <!-- Dependencies -->
+  <path class="line" d="M380 240 C410 240, 420 240, 450 240"/>
+  <text class="body" x="410" y="230" fill="#8aa0ba">uses</text>
+  
+  <path class="line" d="M810 240 C850 240, 860 240, 900 240"/>
+  <text class="body" x="850" y="230" fill="#8aa0ba">uses</text>
+  
+  <path class="line" d="M630 440 C630 480, 630 500, 630 520"/>
+  <text class="body" x="640" y="480" fill="#8aa0ba">uses</text>
+  
+  <path class="line" d="M1080 440 C900 480, 800 500, 750 520"/>
+  <text class="body" x="900" y="480" fill="#8aa0ba">uses</text>
+</svg>

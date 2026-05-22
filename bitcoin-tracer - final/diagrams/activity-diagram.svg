@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+  <defs>
+    <style>
+      .bg{fill:#0b0f14}
+      .title{fill:#f4f7fb;font:700 32px Arial, sans-serif}
+      .box{fill:#121822;stroke:#2a3345;stroke-width:2}
+      .diamond{fill:#121822;stroke:#2a3345;stroke-width:2}
+      .circle{fill:#f7931a;stroke:#f7931a;stroke-width:2}
+      .label{fill:#d6deea;font:16px Arial, sans-serif}
+      .small{fill:#aab6c4;font:14px Arial, sans-serif}
+      .line{stroke:#8aa0ba;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#8aa0ba"/></marker>
+  </defs>
+  <rect class="bg" width="1600" height="1100"/>
+  <text class="title" x="800" y="50" text-anchor="middle">Activity Diagram - Transaction Tracing Flow</text>
+
+  <!-- START -->
+  <circle class="circle" cx="800" cy="120" r="20"/>
+  <text class="small" x="800" y="200" text-anchor="middle">START</text>
+
+  <!-- Step 1: Submit Query -->
+  <rect class="box" x="650" y="230" width="300" height="80" rx="12"/>
+  <text class="label" x="800" y="275" text-anchor="middle">User Submits Query</text>
+
+  <!-- Diamond 1: Select Chain -->
+  <polygon class="diamond" points="800,370 880,430 800,490 720,430"/>
+  <text class="label" x="800" y="435" text-anchor="middle">Select</text>
+  <text class="label" x="800" y="455" text-anchor="middle">Blockchain</text>
+
+  <!-- Left path: Bitcoin -->
+  <rect class="box" x="350" y="550" width="200" height="70" rx="10"/>
+  <text class="label" x="450" y="594" text-anchor="middle">Bitcoin Chain</text>
+  <text class="small" x="450" y="612" text-anchor="middle">Selected</text>
+
+  <!-- Right path: Ethereum -->
+  <rect class="box" x="1050" y="550" width="200" height="70" rx="10"/>
+  <text class="label" x="1150" y="594" text-anchor="middle">Ethereum Chain</text>
+  <text class="small" x="1150" y="612" text-anchor="middle">Selected</text>
+
+  <!-- Diamond 2: Detect Input Type -->
+  <polygon class="diamond" points="800,710 880,770 800,830 720,770"/>
+  <text class="label" x="800" y="770" text-anchor="middle">Detect</text>
+  <text class="label" x="800" y="790" text-anchor="middle">Input Type</text>
+
+  <!-- Left branch: Address -->
+  <rect class="box" x="250" y="860" width="200" height="70" rx="10"/>
+  <text class="label" x="350" y="904" text-anchor="middle">Trace from</text>
+  <text class="label" x="350" y="924" text-anchor="middle">Address</text>
+
+  <!-- Right branch: TX Hash -->
+  <rect class="box" x="1150" y="860" width="200" height="70" rx="10"/>
+  <text class="label" x="1250" y="904" text-anchor="middle">Trace from</text>
+  <text class="label" x="1250" y="924" text-anchor="middle">TX Hash</text>
+
+  <!-- Central Processing -->
+  <rect class="box" x="620" y="1000" width="360" height="70" rx="10"/>
+  <text class="label" x="800" y="1035" text-anchor="middle">Fetch & Parse Transactions</text>
+
+  <!-- END -->
+  <circle class="circle" cx="800" cy="1150" r="20" fill="#f7931a"/>
+  <text class="small" x="800" y="1220" text-anchor="middle">COMPLETE</text>
+
+  <!-- Connections -->
+  <path class="line" d="M800 140 L800 230"/>
+  <text class="small" x="820" y="185" fill="#8aa0ba">submit</text>
+
+  <path class="line" d="M800 310 L800 370"/>
+  
+  <path class="line" d="M720 430 C550 430, 450 520, 450 550"/>
+  <text class="small" x="600" y="480" fill="#8aa0ba">bitcoin</text>
+
+  <path class="line" d="M880 430 C1050 430, 1150 520, 1150 550"/>
+  <text class="small" x="1000" y="480" fill="#8aa0ba">ethereum</text>
+
+  <path class="line" d="M450 620 C450 680, 750 730, 800 730"/>
+  <path class="line" d="M1150 620 C1150 680, 850 730, 800 730"/>
+
+  <path class="line" d="M720 770 C600 770, 350 830, 350 860"/>
+  <text class="small" x="550" y="810" fill="#8aa0ba">address</text>
+
+  <path class="line" d="M880 770 C1000 770, 1250 830, 1250 860"/>
+  <text class="small" x="1020" y="810" fill="#8aa0ba">tx hash</text>
+
+  <path class="line" d="M350 930 C450 960, 650 1000, 620 1015"/>
+  <path class="line" d="M1250 930 C1150 960, 950 1000, 980 1015"/>
+
+  <path class="line" d="M800 1070 L800 1130"/>
+  <text class="small" x="820" y="1100" fill="#8aa0ba">complete</text>
+
+  <!-- Legend -->
+  <text class="small" x="100" y="100" fill="#8aa0ba" font-weight="bold">ACTIVITY FLOW:</text>
+  <text class="small" x="100" y="125" fill="#aab6c4">1. Accept user input</text>
+  <text class="small" x="100" y="145" fill="#aab6c4">2. Route by blockchain</text>
+  <text class="small" x="100" y="165" fill="#aab6c4">3. Identify input type</text>
+  <text class="small" x="100" y="185" fill="#aab6c4">4. Execute trace</text>
+</svg>

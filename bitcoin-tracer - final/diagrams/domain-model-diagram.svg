@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200">
+  <defs>
+    <style>
+      .bg{fill:#0b0f14}
+      .title{fill:#f4f7fb;font:700 32px Arial, sans-serif}
+      .box{fill:#121822;stroke:#2a3345;stroke-width:2}
+      .hdr{fill:#1a2230;stroke:#2a3345;stroke-width:2}
+      .name{fill:#f4f7fb;font:700 16px Arial, sans-serif}
+      .body{fill:#d6deea;font:13px Arial, sans-serif}
+      .line{stroke:#8aa0ba;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#8aa0ba"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1800" height="1200"/>
+  <text class="title" x="900" y="50" text-anchor="middle">Domain Model Diagram</text>
+
+  <!-- Layer 1: Input -->
+  <g transform="translate(100,100)">
+    <rect class="box" width="240" height="180" rx="10"/>
+    <rect class="hdr" width="240" height="45" rx="10"/>
+    <text class="name" x="120" y="30" text-anchor="middle">TraceQuery</text>
+    <line x1="0" y1="45" x2="240" y2="45" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="12" y="72">+ query: string</text>
+    <text class="body" x="12" y="92">+ chain: string</text>
+    <text class="body" x="12" y="112">+ depth: int</text>
+    <text class="body" x="12" y="132">+ input_type: string</text>
+  </g>
+
+  <!-- Layer 1: Central Result -->
+  <g transform="translate(480,80)">
+    <rect class="box" width="280" height="220" rx="10"/>
+    <rect class="hdr" width="280" height="45" rx="10"/>
+    <text class="name" x="140" y="30" text-anchor="middle">TraceResult</text>
+    <line x1="0" y1="45" x2="280" y2="45" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="12" y="72">+ origin: string</text>
+    <text class="body" x="12" y="92">+ origin_type: string</text>
+    <text class="body" x="12" y="112">+ asset_symbol: string</text>
+    <text class="body" x="12" y="132">+ chain: string</text>
+    <text class="body" x="12" y="152">+ transactions[]</text>
+    <text class="body" x="12" y="172">+ addresses_visited[]</text>
+  </g>
+
+  <!-- Layer 1: Transaction -->
+  <g transform="translate(900,100)">
+    <rect class="box" width="240" height="180" rx="10"/>
+    <rect class="hdr" width="240" height="45" rx="10"/>
+    <text class="name" x="120" y="30" text-anchor="middle">Transaction</text>
+    <line x1="0" y1="45" x2="240" y2="45" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="12" y="72">+ txid: string</text>
+    <text class="body" x="12" y="92">+ block_height: int</text>
+    <text class="body" x="12" y="112">+ confirmed: bool</text>
+    <text class="body" x="12" y="132">+ fee: float</text>
+    <text class="body" x="12" y="152">+ total_in/out: float</text>
+  </g>
+
+  <!-- Layer 1: Address Info -->
+  <g transform="translate(1280,120)">
+    <rect class="box" width="240" height="140" rx="10"/>
+    <rect class="hdr" width="240" height="45" rx="10"/>
+    <text class="name" x="120" y="30" text-anchor="middle">Address</text>
+    <line x1="0" y1="45" x2="240" y2="45" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="12" y="72">+ id: string</text>
+    <text class="body" x="12" y="92">+ total_received: float</text>
+    <text class="body" x="12" y="112">+ total_sent: float</text>
+  </g>
+
+  <!-- Layer 2: Graph Structures -->
+  <g transform="translate(400,400)">
+    <rect class="box" width="240" height="200" rx="10"/>
+    <rect class="hdr" width="240" height="45" rx="10"/>
+    <text class="name" x="120" y="30" text-anchor="middle">GraphNode</text>
+    <line x1="0" y1="45" x2="240" y2="45" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="12" y="72">+ id: string</text>
+    <text class="body" x="12" y="92">+ node_type: string</text>
+    <text class="body" x="12" y="112">+ total_received: float</text>
+    <text class="body" x="12" y="132">+ total_sent: float</text>
+    <text class="body" x="12" y="152">+ in_degree: int</text>
+    <text class="body" x="12" y="172">+ out_degree: int</text>
+  </g>
+
+  <!-- Layer 2: Edge -->
+  <g transform="translate(800,420)">
+    <rect class="box" width="240" height="160" rx="10"/>
+    <rect class="hdr" width="240" height="45" rx="10"/>
+    <text class="name" x="120" y="30" text-anchor="middle">GraphEdge</text>
+    <line x1="0" y1="45" x2="240" y2="45" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="12" y="72">+ source: string</text>
+    <text class="body" x="12" y="92">+ target: string</text>
+    <text class="body" x="12" y="112">+ txid: string</text>
+    <text class="body" x="12" y="132">+ value: float</text>
+  </g>
+
+  <!-- Layer 2: Pattern -->
+  <g transform="translate(1200,400)">
+    <rect class="box" width="240" height="180" rx="10"/>
+    <rect class="hdr" width="240" height="45" rx="10"/>
+    <text class="name" x="120" y="30" text-anchor="middle">PatternFlag</text>
+    <line x1="0" y1="45" x2="240" y2="45" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="12" y="72">+ pattern: string</text>
+    <text class="body" x="12" y="92">+ description: string</text>
+    <text class="body" x="12" y="112">+ severity: string</text>
+    <text class="body" x="12" y="132">+ evidence[]</text>
+  </g>
+
+  <!-- Layer 3: End Receiver -->
+  <g transform="translate(600,750)">
+    <rect class="box" width="280" height="200" rx="10"/>
+    <rect class="hdr" width="280" height="45" rx="10"/>
+    <text class="name" x="140" y="30" text-anchor="middle">EndReceiver</text>
+    <line x1="0" y1="45" x2="280" y2="45" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="12" y="72">+ address: string</text>
+    <text class="body" x="12" y="92">+ confidence: float</text>
+    <text class="body" x="12" y="112">+ total_received: float</text>
+    <text class="body" x="12" y="132">+ total_sent: float</text>
+    <text class="body" x="12" y="152">+ net: float</text>
+  </g>
+
+  <!-- Relationships -->
+  <path class="line" d="M340 190 C400 190, 420 190, 480 190"/>
+  <text class="body" x="400" y="180" fill="#8aa0ba" font-size="12">creates</text>
+  
+  <path class="line" d="M620 300 C700 350, 760 380, 800 420"/>
+  <text class="body" x="650" y="340" fill="#8aa0ba" font-size="12">contains</text>
+  
+  <path class="line" d="M620 300 C900 350, 1020 390, 1100 400"/>
+  <text class="body" x="750" y="340" fill="#8aa0ba" font-size="12">generates</text>
+  
+  <path class="line" d="M620 300 C1050 350, 1200 380, 1250 400"/>
+  <text class="body" x="800" y="340" fill="#8aa0ba" font-size="12">detects</text>
+  
+  <path class="line" d="M620 300 C620 450, 620 600, 620 750"/>
+  <text class="body" x="630" y="500" fill="#8aa0ba" font-size="12">scores</text>
+  
+  <path class="line" d="M880 300 C700 450, 700 600, 700 750"/>
+  <text class="body" x="730" y="500" fill="#8aa0ba" font-size="12">derives</text>
+  
+  <path class="line" d="M1020 300 C800 450, 750 600, 700 750"/>
+  <text class="body" x="900" y="500" fill="#8aa0ba" font-size="12">creates</text>
+  
+  <!-- Layer labels -->
+  <text class="body" x="50" y="85" fill="#f7931a" font-weight="bold" font-size="14">Input</text>
+  <text class="body" x="50" y="405" fill="#f7931a" font-weight="bold" font-size="14">Graph Model</text>
+  <text class="body" x="50" y="765" fill="#f7931a" font-weight="bold" font-size="14">Results</text>
+</svg>

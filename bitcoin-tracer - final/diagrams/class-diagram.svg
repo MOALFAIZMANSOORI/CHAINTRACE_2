@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <style>
+      .bg{fill:#0b0f14}
+      .title{fill:#f4f7fb;font:700 32px Arial, sans-serif}
+      .box{fill:#121822;stroke:#2a3345;stroke-width:2}
+      .hdr{fill:#1a2230;stroke:#2a3345;stroke-width:2}
+      .name{fill:#f4f7fb;font:700 16px Arial, sans-serif}
+      .body{fill:#d6deea;font:13px Arial, sans-serif}
+      .stereo{fill:#d6deea;font:italic 13px Arial, sans-serif}
+      .line{stroke:#8aa0ba;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      .impl{stroke:#8aa0ba;stroke-width:2.5;fill:none;stroke-dasharray:5,4;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#8aa0ba"/></marker>
+  </defs>
+  <rect class="bg" width="1600" height="1000"/>
+  <text class="title" x="800" y="50" text-anchor="middle">Class Diagram - Architecture & Interfaces</text>
+
+  <!-- AnalyzerController -->
+  <g transform="translate(100,120)">
+    <rect class="box" width="320" height="220" rx="10"/>
+    <rect class="hdr" width="320" height="50" rx="10"/>
+    <text class="name" x="160" y="33" text-anchor="middle">AnalyzerController</text>
+    <text class="stereo" x="160" y="50" text-anchor="middle">&lt;&lt;web controller&gt;&gt;</text>
+    <line x1="0" y1="50" x2="320" y2="50" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="80">+ analyze()</text>
+    <text class="body" x="18" y="105">+ tx_detail(txid)</text>
+    <line x1="0" y1="120" x2="320" y2="120" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="150">- Handles API requests</text>
+    <text class="body" x="18" y="175">- Routes to Tracer</text>
+    <text class="body" x="18" y="200">- Returns JSON</text>
+  </g>
+
+  <!-- Tracer Interface -->
+  <g transform="translate(550,100)">
+    <rect class="box" width="340" height="280" rx="10"/>
+    <rect class="hdr" width="340" height="50" rx="10"/>
+    <text class="name" x="170" y="33" text-anchor="middle">Tracer</text>
+    <text class="stereo" x="170" y="50" text-anchor="middle">&lt;&lt;interface&gt;&gt;</text>
+    <line x1="0" y1="50" x2="340" y2="50" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="80">+ detect_input_type()</text>
+    <text class="body" x="18" y="105">+ fetch_transaction()</text>
+    <text class="body" x="18" y="130">+ fetch_address_txs()</text>
+    <text class="body" x="18" y="155">+ parse_transaction()</text>
+    <text class="body" x="18" y="180">+ trace_from_address()</text>
+    <text class="body" x="18" y="205">+ trace_from_transaction()</text>
+    <line x1="0" y1="220" x2="340" y2="220" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="250">Blockchain-specific</text>
+  </g>
+
+  <!-- BitcoinTracer -->
+  <g transform="translate(350,450)">
+    <rect class="box" width="300" height="200" rx="10"/>
+    <rect class="hdr" width="300" height="50" rx="10"/>
+    <text class="name" x="150" y="33" text-anchor="middle">BitcoinTracer</text>
+    <line x1="0" y1="50" x2="300" y2="50" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="85">Implements Tracer</text>
+    <text class="body" x="18" y="110">Uses Blockstream API</text>
+    <text class="body" x="18" y="135">Mempool.space fallback</text>
+  </g>
+
+  <!-- EthereumTracer -->
+  <g transform="translate(750,450)">
+    <rect class="box" width="300" height="200" rx="10"/>
+    <rect class="hdr" width="300" height="50" rx="10"/>
+    <text class="name" x="150" y="33" text-anchor="middle">EthereumTracer</text>
+    <line x1="0" y1="50" x2="300" y2="50" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="85">Implements Tracer</text>
+    <text class="body" x="18" y="110">Uses Ethplorer API</text>
+    <text class="body" x="18" y="135">BlockCypher fallback</text>
+  </g>
+
+  <!-- GraphBuilder -->
+  <g transform="translate(1150,120)">
+    <rect class="box" width="340" height="280" rx="10"/>
+    <rect class="hdr" width="340" height="50" rx="10"/>
+    <text class="name" x="170" y="33" text-anchor="middle">GraphBuilder</text>
+    <line x1="0" y1="50" x2="340" y2="50" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="80">+ build_graph()</text>
+    <text class="body" x="18" y="105">+ find_end_receivers()</text>
+    <text class="body" x="18" y="130">+ detect_suspicious_patterns()</text>
+    <line x1="0" y1="145" x2="340" y2="145" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="175">Builds NetworkX graphs</text>
+    <text class="body" x="18" y="200">Analyzes transaction flow</text>
+    <text class="body" x="18" y="225">Scores end receivers</text>
+  </g>
+
+  <!-- TraceResult -->
+  <g transform="translate(1150,480)">
+    <rect class="box" width="300" height="200" rx="10"/>
+    <rect class="hdr" width="300" height="50" rx="10"/>
+    <text class="name" x="150" y="33" text-anchor="middle">TraceResult</text>
+    <line x1="0" y1="50" x2="300" y2="50" stroke="#2a3345" stroke-width="1"/>
+    <text class="body" x="18" y="85">Trace metadata</text>
+    <text class="body" x="18" y="110">Transaction list</text>
+    <text class="body" x="18" y="135">Patterns detected</text>
+    <text class="body" x="18" y="160">End receivers</text>
+  </g>
+
+  <!-- Relationships -->
+  <!-- Controller to Tracer -->
+  <path class="line" d="M420 200 C480 200, 520 200, 550 200"/>
+  <text class="body" x="480" y="185" fill="#8aa0ba" font-size="11">routes to</text>
+
+  <!-- Controller to GraphBuilder -->
+  <path class="line" d="M420 250 C650 250, 950 200, 1150 200"/>
+  <text class="body" x="650" y="235" fill="#8aa0ba" font-size="11">uses</text>
+
+  <!-- Tracer to Implementations -->
+  <path class="impl" d="M620 380 C550 410, 500 440, 450 450"/>
+  <text class="body" x="550" y="410" fill="#8aa0ba" font-size="11">implements</text>
+
+  <path class="impl" d="M800 380 C800 410, 800 430, 800 450"/>
+  <text class="body" x="820" y="410" fill="#8aa0ba" font-size="11">implements</text>
+
+  <!-- GraphBuilder to TraceResult -->
+  <path class="line" d="M1300 400 L1300 480"/>
+  <text class="body" x="1320" y="440" fill="#8aa0ba" font-size="11">produces</text>
+</svg>

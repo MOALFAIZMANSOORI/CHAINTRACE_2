@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <style>
+      .bg{fill:#0b0f14}
+      .panel{fill:#121822;stroke:#263043;stroke-width:2}
+      .title{fill:#f4f7fb;font:700 32px Arial, sans-serif}
+      .subtitle{fill:#d6deea;font:600 18px Arial, sans-serif}
+      .label{fill:#d6deea;font:15px Arial, sans-serif}
+      .actor-label{fill:#f7931a;font:600 16px Arial, sans-serif}
+      .actor{fill:#f7931a;stroke:#f7931a;stroke-width:2}
+      .use{fill:#182130;stroke:#4b5c76;stroke-width:2}
+      .line{stroke:#8aa0ba;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#8aa0ba"/>
+    </marker>
+  </defs>
+  
+  <rect class="bg" x="0" y="0" width="1600" height="1000"/>
+  <text class="title" x="800" y="50" text-anchor="middle">Use Case Diagram - ChainTrace System</text>
+  
+  <!-- Actor (User) -->
+  <circle class="actor" cx="130" cy="350" r="20"/>
+  <line class="actor" x1="130" y1="370" x2="130" y2="420"/>
+  <line class="actor" x1="100" y1="390" x2="160" y2="390"/>
+  <line class="actor" x1="130" y1="420" x2="95" y2="470"/>
+  <line class="actor" x1="130" y1="420" x2="165" y2="470"/>
+  <text class="actor-label" x="130" y="535" text-anchor="middle">Analyst</text>
+  <text class="actor-label" x="130" y="552" text-anchor="middle">User</text>
+  
+  <!-- System Boundary -->
+  <rect class="panel" x="310" y="80" width="1250" height="860" rx="20"/>
+  <text class="subtitle" x="935" y="130" text-anchor="middle">ChainTrace System Boundary</text>
+  
+  <!-- INPUT PHASE (Row 1) -->
+  <rect class="use" x="360" y="160" rx="45" ry="45" width="240" height="100"/>
+  <text class="label" x="480" y="208" text-anchor="middle">Enter Address</text>
+  <text class="label" x="480" y="230" text-anchor="middle">or TX Hash</text>
+  
+  <rect class="use" x="700" y="160" rx="45" ry="45" width="240" height="100"/>
+  <text class="label" x="820" y="208" text-anchor="middle">Select</text>
+  <text class="label" x="820" y="230" text-anchor="middle">Blockchain</text>
+  
+  <rect class="use" x="1040" y="160" rx="45" ry="45" width="240" height="100"/>
+  <text class="label" x="1160" y="208" text-anchor="middle">Set Trace</text>
+  <text class="label" x="1160" y="230" text-anchor="middle">Depth</text>
+  
+  <!-- PROCESSING PHASE (Row 2) -->
+  <rect class="use" x="480" y="340" rx="45" ry="45" width="280" height="100"/>
+  <text class="label" x="620" y="388" text-anchor="middle">Analyze Transaction</text>
+  <text class="label" x="620" y="410" text-anchor="middle">Trail & Patterns</text>
+  
+  <rect class="use" x="890" y="340" rx="45" ry="45" width="280" height="100"/>
+  <text class="label" x="1030" y="388" text-anchor="middle">Fetch Raw</text>
+  <text class="label" x="1030" y="410" text-anchor="middle">TX Details</text>
+  
+  <!-- OUTPUT PHASE (Row 3) -->
+  <rect class="use" x="360" y="530" rx="45" ry="45" width="240" height="100"/>
+  <text class="label" x="480" y="578" text-anchor="middle">View Transaction</text>
+  <text class="label" x="480" y="600" text-anchor="middle">Graph</text>
+  
+  <rect class="use" x="700" y="530" rx="45" ry="45" width="240" height="100"/>
+  <text class="label" x="820" y="578" text-anchor="middle">Review</text>
+  <text class="label" x="820" y="600" text-anchor="middle">Suspicious Patterns</text>
+  
+  <rect class="use" x="1040" y="530" rx="45" ry="45" width="240" height="100"/>
+  <text class="label" x="1160" y="578" text-anchor="middle">Inspect Probable</text>
+  <text class="label" x="1160" y="600" text-anchor="middle">End Receivers</text>
+  
+  <!-- Phase labels -->
+  <text class="subtitle" x="330" y="155" text-anchor="start" fill="#f7931a" font-weight="bold">INPUT PHASE</text>
+  <text class="subtitle" x="330" y="335" text-anchor="start" fill="#f7931a" font-weight="bold">PROCESS PHASE</text>
+  <text class="subtitle" x="330" y="525" text-anchor="start" fill="#f7931a" font-weight="bold">OUTPUT PHASE</text>
+  
+  <!-- Actor connections to INPUT -->
+  <path class="line" d="M170 340 L340 210"/>
+  <path class="line" d="M170 360 L320 210"/>
+  <path class="line" d="M170 380 L310 210"/>
+  
+  <!-- INPUT to PROCESS connections -->
+  <path class="line" d="M480 260 L570 340"/>
+  <path class="line" d="M820 260 L850 340"/>
+  <path class="line" d="M1160 260 L1100 340"/>
+  
+  <!-- PROCESS to OUTPUT connections -->
+  <path class="line" d="M560 440 L480 530"/>
+  <path class="line" d="M700 440 L820 530"/>
+  <path class="line" d="M1100 440 L1160 530"/>
+  
+  <!-- Relations between OUTPUT use cases -->
+  <path class="line" d="M600 580 L700 580" stroke-dasharray="5,5"/>
+  <path class="line" d="M940 580 L1040 580" stroke-dasharray="5,5"/>
+</svg>
